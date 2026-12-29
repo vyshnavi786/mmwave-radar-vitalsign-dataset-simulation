@@ -14,15 +14,10 @@ A simulation-based framework that generates categorized synthetic 77 GHz FMCW ra
 3. Real-world impairments (noise, low SNR, body sway, motion, multipath, clutter)
 4. Hardware-format output (ADC radar cube, 16-bit quantization, DCA1000-style packing, ground-truth CSV)
 
-![System Architecture](figures/system_architecture.png)
+![System Architecture](system_architecture.png)
 
-## Repository structure
-- `report/` - thesis report (PDF, Word, LaTeX source)
-- `figures/` - architecture and flow diagrams
-- `src/` - simulation code
-
-## Build the report from LaTeX
-```
-cd report/latex
-pdflatex report.tex   # run 2-3 times
-```
+## Files
+- `Minor_Report.pdf` - thesis report (PDF)
+- `Vyshnavi_25015_Minor_Report_Updated.docx` - thesis report (Word)
+- `report.tex` - LaTeX source
+- `system_architecture.png`, `system_flow.png` - diagrams
