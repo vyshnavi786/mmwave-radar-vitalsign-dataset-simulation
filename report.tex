@@ -1,0 +1,460 @@
+\documentclass[12pt]{report}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false, hidelinks}
+
+% ---------- Chapter/Section heading style (maroon-like headings as in original) ----------
+\usepackage{xcolor}
+\definecolor{headcol}{RGB}{130,20,60}
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Large\color{headcol}}{\thechapter}{1em}{}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape\color{blue!40!black}}{\thesubsection}{1em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+\begin{titlepage}
+\begin{center}
+\vspace*{1.2cm}
+
+{\LARGE \bfseries Simulation-Based Radar Dataset Generation for Contactless Vital-Sign Monitoring Using High-Frequency mmWave FMCW Radar}
+
+\vspace{1cm}
+{\itshape A Minor Thesis Report submitted in partial fulfillment of the degree of}
+
+\vspace{0.8cm}
+{\bfseries MASTER of TECHNOLOGY}
+
+\vspace{0.4cm}
+in
+
+\vspace{0.4cm}
+{\bfseries BIOMEDICAL ENGINEERING AND ARTIFICIAL INTELLIGENCE}
+
+\vspace{0.8cm}
+{\itshape Submitted by}
+
+\vspace{0.6cm}
+{\bfseries Vyshnavi .B}\\
+{\bfseries AM.EN.P2BAI25015}
+
+\vspace{0.6cm}
+% Amrita logo
+\includegraphics[width=6cm]{amrita_logo.png}
+
+\vspace{0.6cm}
+{\bfseries AMRITA CENTER FOR WIRELESS NETWORKS AND APPLICATIONS}
+
+\vspace{0.4cm}
+{\bfseries AMRITA VISHWA VIDYAPEETHAM ,}\\
+{\bfseries (Estd. U/S 3 of the UGC Act 1956) Amritapuri Campus Kollam - 690525}
+
+\vspace{0.8cm}
+{\bfseries August 2026}
+
+\end{center}
+\end{titlepage}
+
+% =========================================================
+% BONAFIDE CERTIFICATE
+% =========================================================
+\thispagestyle{empty}
+\begin{center}
+\rule{\linewidth}{0.5pt}\\[0.3cm]
+{\bfseries AMRITA CENTER FOR WIRELESS NETWORKS AND APPLICATIONS}\\
+{\bfseries AMRITA VISHWA VIDYAPEETHAM ,}\\
+{\bfseries (Estd. U/S 3 of the UGC Act 1956) Amritapuri Campus}\\
+{\bfseries Kollam -690525}
+
+\vspace{0.8cm}
+\includegraphics[width=6cm]{amrita_logo.png}
+
+\vspace{0.6cm}
+{\LARGE \bfseries BONAFIDE CERTIFICATE}
+\end{center}
+
+\vspace{0.4cm}
+This is to certify that the Minor Thesis Report entitled \textbf{``Simulation-Based Radar Dataset Generation for Contactless Vital-Sign Monitoring Using High-Frequency mmWave FMCW Radar''} submitted by Ms.\ Vyshnavi.B (AM.EN.P2BAI25015), in partial fulfillment of the requirements for the award of Degree of Master of Technology in Biomedical Engineering and Artificial Intelligence from Amrita Vishwa Vidyapeetham, is a bonafide record of the work carried out by her under my guidance and supervision at Amrita School of Engineering, Amritapuri during Semester 3 of the academic year 2025-2027
+
+\vspace{1cm}
+\begin{minipage}[t]{0.48\linewidth}
+Praveen K\\
+Thesis Adviser\\[0.4cm]
+Preetha Joseph\\
+Thesis Co-Adviser
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+Dr. Maneesha V. Ramesh\\
+Head of the Department
+\end{minipage}
+
+\vspace{1.2cm}
+\begin{minipage}[t]{0.48\linewidth}
+Examiner 1
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+Examiner 2
+\end{minipage}
+
+\vspace{0.8cm}
+Place : Amritapuri\\
+Date : August 20, 2026
+
+\clearpage
+
+% =========================================================
+% DECLARATION
+% =========================================================
+\thispagestyle{empty}
+\begin{center}
+\rule{\linewidth}{0.5pt}\\[0.3cm]
+{\bfseries AMRITA CENTER FOR WIRELESS NETWORKS AND APPLICATIONS}\\
+{\bfseries AMRITA VISHWA VIDYAPEETHAM ,}\\
+{\bfseries (Estd. U/S 3 of the UGC Act 1956) Amritapuri Campus Kollam -690525}
+
+\vspace{0.8cm}
+\includegraphics[width=6cm]{amrita_logo.png}
+
+\vspace{0.6cm}
+{\LARGE \bfseries DECLARATION}
+\end{center}
+
+\vspace{0.4cm}
+I, \textbf{Ms. Vyshnavi B, Reg. No: AM.EN.P2BEAI25015,}, hereby declare that this project entitled \textbf{``Simulation-Based Radar Dataset Generation for Contactless Vital-Sign Monitoring Using High-Frequency mmWave FMCW Radar''} is a record of the original work done by me under the guidance of \textbf{Praveen K}, Department of Wireless Networks And Applications, Amrita Vishwa Vidyapeetham, that this work has not formed the basis for any degree/diploma/associationship/fellowship or similar awards to any candidate in any university to the best of my knowledge.
+
+\vspace{2cm}
+Place : Amritapur\\
+Date : August 20, 2026
+
+\vspace{1.5cm}
+\begin{minipage}[t]{0.48\linewidth}
+Signature of the Student
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+Signature of the Thesis Adviser
+\end{minipage}
+
+\clearpage
+
+% =========================================================
+% DEDICATION
+% =========================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+\includegraphics[width=7cm]{amma.jpg}
+
+\vspace{2.5cm}
+I would like to dedicate this thesis to AMMA, Sri Mata Amritanandamayi Devi and my loving parents.
+
+”Any transformation brought upon society by education devoid of values is superficial ” -- Amma
+\end{center}
+
+\clearpage
+
+% =========================================================
+% ACKNOWLEDGEMENTS
+% =========================================================
+\chapter*{Acknowledgements}
+”The door is always open. You only have to walk through” --- Amma
+
+First I offer my sincere gratitude to the God almighty whose abundant grace and mercy enable the successful completion of my minor thesis.
+
+My parents have always inspired me and gave me full freedom to choose the path I love. I owe my deepest gratitude to their unflagging support and care.
+
+I would also like to express my sincere thanks to my advisor, Praveen K. He has been a tireless source of fresh ideas and provided me necessary guidance to recover whenever my steps faltered.
+
+I wish to express my sincere thanks to our Head of the Department (Wireless Networks and Applications) Dr. Maneesha V. Ramesh for giving me the support and encouragement that was necessary for the completion of this project.
+
+I also wish my deep sense of gratitude to Project Coordinators Prof. K. A. Unnikrishna Menon, Ms. Meenu L of Wireless Networks and Applications for their constant support and valuable guidance in carrying out this major Thesis. I also thank my co-advisor Ms.Preetha joseph for his guidance and support throughout the period of my study.
+
+I would also like to express my gratitude to all the faculty members, staff and my dear classmates who have helped in my project in one way or other.
+
+Last but not the least I would like to thank our Beloved Chancellor, Sri (Dr.) Mata Amritanandhamayi Devi for providing me with guidance and a friendly environment to work.
+
+\clearpage
+
+% =========================================================
+% ABSTRACT
+% =========================================================
+\chapter*{Abstract}
+Contactless vital-sign monitoring has become an important research area during the last decade. Recent advances in millimeter-wave (mmWave) Frequency-Modulated Continuous Wave (FMCW) radar have enabled non-contact and non-invasive techniques for detecting minute chest-wall movements produced by respiration and heartbeat, allowing the estimation of vital signs from these physiological motions.
+
+Most existing radar-based vital-sign monitoring studies rely on real radar hardware experiments and human subject testing, which require expensive equipment, controlled laboratory environments, significant experimental time, and ethical regulatory approvals. Furthermore, the publicly available radar datasets reported in the literature are limited in size and diversity and generally do not include important disturbance conditions such as noise, low signal-to-noise ratio, body sway, sudden body motion, multipath propagation, and clutter effects.
+
+This minor thesis proposes a simulation-based framework for synthetic radar dataset generation using physiological chest-wall motion models suitable for high-frequency mmWave FMCW radar research. The proposed work focuses on modeling respiration- and heartbeat-induced chest-wall displacements, generating synthetic physiological waveforms, simulating multiple disturbance conditions, and constructing categorized synthetic waveform datasets for future radar signal simulation and feature extraction studies.
+
+The proposed framework provides a systematic and scalable platform for future research in simulation-based mmWave FMCW radar signal processing, synthetic dataset generation, and artificial intelligence-based contactless vital-sign monitoring systems.
+
+\clearpage
+
+% =========================================================
+% TABLE OF CONTENTS / LIST OF FIGURES
+% =========================================================
+\tableofcontents
+\listoffigures
+
+\clearpage
+
+% =========================================================
+% CHAPTER 1 -- INTRODUCTION
+% =========================================================
+\chapter{Introduction}
+
+\section{Contactless Vital-Sign Monitoring}
+Contactless vital-sign monitoring is an emerging healthcare technology used to measure physiological parameters such as respiration rate, heart rate, and chest-wall motion without attaching any physical sensor to the human body. Conventional monitoring techniques such as ECG, PPG, and wearable sensors require direct contact with the patient, which may reduce comfort during long-term monitoring and continuous observation. Recent advances in millimeter-wave (mmWave) radar technology have enabled non-invasive monitoring of small chest-wall movements produced by breathing and cardiac activity. Radar-based monitoring is useful in healthcare, elderly care, sleep monitoring, remote patient observation, emergency response, and disaster rescue applications.
+
+\section{mmWave FMCW Radar}
+Frequency Modulated Continuous Wave (FMCW) radar is a radar sensing technique that transmits a continuously varying frequency signal and measures the reflected signal from a target. High-frequency mmWave FMCW radar offers high range resolution, compact antenna size, sensitivity to sub-millimeter chest-wall displacement, and suitability for continuous non-contact monitoring.
+
+\section{Motivation}
+Most existing radar-based vital-sign monitoring studies rely on real radar hardware experiments and human subject data collection. Such approaches require expensive radar equipment, controlled laboratory environments, and medical ethics approval for physiological measurements.
+
+Another important limitation is the lack of realistic synthetic radar datasets representing different environmental and motion conditions. Existing simulation studies often use simplified sinusoidal heartbeat or respiration models, which do not accurately represent actual physiological chest-wall motion. These limitations motivated the development of a simulation-based framework capable of generating categorized synthetic radar datasets for future signal-processing and AI-based research.
+
+\section{Problem Definition}
+Although mmWave FMCW radar is promising for contactless vital-sign monitoring, existing research still faces several practical limitations. Most current studies depend on real radar hardware experiments, making data collection expensive, time-consuming, and difficult to scale.
+
+Furthermore, available radar datasets are often limited in size, environmental diversity, and disturbance conditions. Simplified sinusoidal physiological models used in many simulation studies do not accurately represent real chest-wall displacement caused by cardiac and respiratory activity. Therefore, there is a need for a simulation-based framework capable of modeling physiological chest-wall motion and producing categorized synthetic radar datasets for future mmWave FMCW radar research.
+
+\section{Objectives}
+
+\textbf{Main Objective}
+
+To develop a simulation-based framework for synthetic radar dataset generation for contactless vital-sign monitoring using high-frequency mmWave FMCW radar concepts.
+
+\textbf{Specific Objectives}
+\begin{itemize}[leftmargin=*]
+\item To study the physiological characteristics of respiration and heartbeat-induced chest-wall motion.
+\item To design a system architecture for simulation-based radar dataset generation.
+\item To formulate a physiological chest-wall motion representation for synthetic waveform generation.
+\item To generate synthetic heartbeat and respiration waveforms and simulate corresponding 77 GHz FMCW radar signals.
+\item To design a categorized synthetic dataset framework including noise, low SNR, body sway, motion disturbance, multipath effects, and clutter conditions.
+\item To package the generated signals into a hardware-compatible dataset format as a foundation for future signal-processing, feature extraction, and AI-based radar vital-sign monitoring research.
+\end{itemize}
+
+\section{Research Challenges}
+One of the major research challenges in contactless vital-sign monitoring is the accurate representation of physiological chest-wall motion caused by respiration and cardiac activity. Real chest movement is extremely small and often exhibits non-sinusoidal and time-varying characteristics, making realistic simulation difficult.
+
+Another challenge is the generation of synthetic radar datasets under multiple disturbance conditions such as noise, low signal-to-noise ratio, body sway, sudden body motion, multipath reflections, and static clutter. Creating a structured synthetic dataset that includes these variations is necessary for developing robust signal-processing and machine-learning algorithms.
+
+% =========================================================
+% CHAPTER 2 -- RELATED WORKS
+% =========================================================
+\chapter{Related Works}
+
+This chapter presents a review of existing studies related to radar-based victim detection, contactless vital-sign monitoring, physiological chest-wall motion modeling, and simulation-based waveform generation using mmWave FMCW radar systems.
+
+\section{Radar-Based Victim Detection and Vital-Sign Monitoring}
+
+\subsection{The Dataset of Multi-Target Vital Signs Monitored by FMCW Radar}
+
+\textbf{Problem Definition:} This work introduces a publicly available FMCW radar dataset for monitoring the vital signs of multiple targets. The main challenge addressed in the study is the limited availability of realistic multi-target radar datasets for validating signal-processing and machine-learning algorithms.
+
+\textbf{Summary:} The authors present a structured FMCW radar dataset containing multi-target respiration and heartbeat measurements collected under different experimental conditions. The dataset includes synchronized radar recordings that can support target separation, localization, and vital-sign extraction research. The study provides useful benchmark data for evaluating radar-based monitoring algorithms. However, the work focuses on real measured radar data and does not address synthetic disturbance-condition generation or simulation-based dataset creation.
+
+\subsection{A Multi-Target Localization and Vital Sign Detection Method Using Ultra-Wide Band Radar}
+
+\textbf{Problem Definition:} This work focuses on simultaneous localization and vital-sign detection of multiple human targets using ultra-wideband (UWB) radar. Existing radar systems often experience difficulty in separating overlapping target reflections when several individuals are present within the sensing region.
+
+\textbf{Summary:} The proposed method combines target localization algorithms with respiration and heartbeat detection techniques to improve multi-person monitoring performance. Reflected UWB radar signals are processed to estimate the positions of multiple targets and extract their corresponding vital-sign signals. The experimental results demonstrate that the method can effectively distinguish different targets and improve localization accuracy under multi-target conditions. Nevertheless, the approach is primarily based on real radar measurements and does not provide a simulation-based framework for generating categorized synthetic disturbance-condition datasets.
+
+\subsection{Investigation of mmWave Radar Technology for Non-contact Vital Sign Monitoring}
+
+\textbf{Problem Definition:} This study investigates the application of mmWave radar technology for contactless monitoring of respiration and heartbeat. Traditional physiological monitoring methods require physical contact with the body, which may reduce comfort during continuous or long-term monitoring.
+
+\textbf{Summary:} The authors evaluate mmWave radar systems operating at 77 GHz for non-contact vital-sign monitoring applications. The study demonstrates that mmWave radar can capture respiration and heartbeat with high sensitivity by analyzing phase variations in the reflected radar signal. Signal-processing techniques such as filtering, phase analysis, and frequency-domain processing are discussed in detail. Although the results show promising performance for contactless monitoring, the work mainly focuses on hardware-level experimentation and does not address simulation-based synthetic radar dataset generation with disturbance categorization.
+
+\section{Physiological Chest-Wall Motion Modeling}
+
+\subsection{Chest Wall Motion Model of Cardiac Activity for Radar-Based Vital-Sign-Detection System}
+
+\textbf{Problem Definition:} This study introduces a cardiac activity-based chest-wall motion model for radar-based vital-sign detection systems. The authors address the limitation of conventional radar simulation approaches that use simplified sinusoidal heartbeat waveforms, which cannot accurately represent the complex mechanical motion produced by the human heart.
+
+\textbf{Summary:} The authors analyze different phases of the cardiac cycle, including atrial contraction, ventricular contraction, blood ejection, and relaxation. Based on these physiological phases, a mathematical chest-wall displacement function $x(t)$ is formulated to describe the motion of the chest over time. The generated displacement model is used to produce synthetic heartbeat waveforms suitable for radar simulation studies. Experimental comparisons show that the proposed physiological model provides significantly more realistic chest-wall motion characteristics than conventional sinusoidal heartbeat representations. However, the work does not extend the model to a complete FMCW radar signal simulation framework with disturbance-condition categorization.
+
+\subsection{Modelling of Chest Wall Motion for Cardiorespiratory Activity for Radar-Based NCVS Systems}
+
+\textbf{Problem Definition:} This study proposes a combined cardiorespiratory motion model for radar-based non-contact cardiorespiratory vital-sign (NCVS) monitoring systems. Existing approaches generally consider respiration and cardiac motion separately, which reduces the physiological realism of simulated chest-wall movement.
+
+\textbf{Summary:} The authors develop a mathematical model that combines both respiratory motion and cardiac mechanical activity to represent realistic chest-wall displacement. The model includes the slow respiratory component as well as the faster cardiac component, enabling the generation of synthetic cardiorespiratory motion signals for radar-based NCVS applications. The study demonstrates that integrating respiratory and cardiac motion improves the realism of simulated chest-wall movement and reduces the dependence on extensive experimental testing. However, the work does not address high-frequency mmWave FMCW radar dataset categorization or structured synthetic radar dataset generation for machine-learning research.
+
+\section{Conclusion of Related Works}
+The reviewed studies demonstrate that radar technology has significant potential for contactless vital-sign monitoring and victim detection applications. Existing works provide valuable contributions in multi-target localization, mmWave radar sensing, physiological chest-wall motion modeling, and publicly available radar datasets. Nevertheless, most of the reviewed studies rely on real hardware experiments or focus only on isolated physiological waveform simulation.
+
+A clear research gap exists in the development of a comprehensive simulation-based framework that combines physiological chest-wall motion modeling with categorized disturbance-condition generation for high-frequency mmWave FMCW radar dataset creation. The proposed research addresses this gap by integrating physiological modeling, FMCW radar-physics simulation, disturbance-aware dataset categorization, and hardware-format dataset packaging into a unified simulation framework.
+
+% =========================================================
+% CHAPTER 3 -- METHODOLOGY
+% =========================================================
+\chapter{Methodology}
+
+\section{Physiological Chest-Wall Motion Modeling}
+
+\subsection{Chest-Wall Motion Representation}
+The human chest wall undergoes small displacements due to respiration and cardiac activity. In radar-based vital-sign monitoring systems, these displacements produce phase variations in the reflected radar signal. A realistic representation of chest-wall motion is therefore important for simulation-based waveform generation.
+
+The proposed work represents chest-wall motion using a time-varying displacement function that combines both respiratory and cardiac components. The respiratory component has a relatively low frequency, whereas the cardiac component produces faster and smaller-amplitude chest movements.
+
+\subsection{Physiological Motion Components}
+The physiological chest-wall motion considered in this work consists of:
+\begin{itemize}[leftmargin=*]
+\item Respiratory motion
+\item Cardiac contraction
+\item Blood ejection
+\item Relaxation behavior
+\item Combined cardiorespiratory displacement
+\end{itemize}
+
+The combined representation provides a more realistic physiological motion pattern than conventional simplified sinusoidal models.
+
+\section{Proposed Method}
+The objective of the proposed methodology is to develop a simulation-based framework for generating categorized synthetic radar datasets for contactless vital-sign monitoring research. The methodology consists of physiological motion modeling, synthetic waveform generation, 77 GHz FMCW radar-physics simulation, disturbance-condition simulation, categorized dataset creation, and hardware-format dataset packaging. The overall system architecture is shown in Figure~\ref{fig:architecture}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3_1.png}
+\caption{System Architecture of the Proposed Simulation Framework}
+\label{fig:architecture}
+\end{figure}
+
+\section{Dataset}
+The present phase of the work focuses on simulation-based synthetic dataset preparation rather than real radar data collection. Existing publicly available radar datasets were reviewed to understand the structure of multi-target respiration and heartbeat measurements and to identify the limitations of current hardware-based datasets.
+
+The proposed framework generates synthetic radar-compatible vital-sign waveforms and full FMCW radar signals that are used for signal simulation and are intended for future machine-learning research.
+
+\section{Data Preprocessing}
+The generated physiological waveforms are preprocessed before disturbance-condition simulation. The preprocessing stage includes:
+\begin{itemize}[leftmargin=*]
+\item Time normalization
+\item Amplitude normalization
+\item Sampling interval standardization
+\item Baseline drift reduction
+\item Signal length adjustment
+\end{itemize}
+
+These preprocessing steps ensure that all generated waveforms have a consistent format suitable for synthetic dataset generation and radar signal simulation.
+
+\section{Physiological Motion Modeling}
+The chest-wall displacement is represented as a function of time, $x(t)$, combining respiratory displacement, cardiac displacement, physiological phase variations, and non-sinusoidal motion characteristics. The modeling process follows these stages:
+\begin{itemize}[leftmargin=*]
+\item Physiological motion analysis
+\item Cardiac phase identification
+\item Chest-wall displacement representation
+\item Time-varying displacement formulation
+\item Combined cardiorespiratory motion generation
+\end{itemize}
+
+This representation forms the physiological foundation for synthetic waveform generation, expressed as
+\[
+x(t) = x_{resp}(t) + x_{heart}(t) + x_{sway}(t),
+\]
+where $x_{resp}(t)$ and $x_{heart}(t)$ are generated from a time-varying phase $\theta(t) = \int 2\pi f(t)\, dt$, and $x_{sway}(t)$ represents low-frequency body-sway motion.
+
+\section{Synthetic Waveform Generation}
+The formulated displacement function is used to generate synthetic heartbeat and respiration waveforms. The generated signals are designed to imitate realistic chest-wall motion behavior rather than ideal sinusoidal oscillations. The waveform generation stage includes:
+\begin{itemize}[leftmargin=*]
+\item Respiration waveform generation
+\item Cardiac waveform generation
+\item Combined cardiorespiratory signal formation
+\item Amplitude variation
+\item Temporal variation
+\end{itemize}
+
+The generated synthetic waveforms are stored as time-series physiological signals for further processing.
+
+\section{Radar-Physics Simulation (77 GHz FMCW)}
+The generated chest-wall displacement signal $x(t)$ is used as the physical input to a 77 GHz FMCW radar simulation stage, converting the physiological motion into a corresponding radar baseband signal. This stage models the actual sensing physics of the radar rather than the physiological source alone.
+
+The instantaneous target range is computed as
+\[
+R(t) = R_0 + x(t),
+\]
+where $R_0$ is the baseline radar-to-subject distance. The FMCW beat frequency is given by
+\[
+f_{beat}(t) = \frac{2 \cdot B \cdot R(t)}{c \cdot T_{chirp}},
+\]
+where $B$ is the chirp bandwidth, $c$ is the speed of light, and $T_{chirp}$ is the chirp duration. The round-trip phase modulation, which forms the physical basis of vital-sign detection, is given by
+\[
+\varphi(t) = \frac{4\pi R(t)}{\lambda},
+\]
+where $\lambda$ is the radar wavelength (approximately 3.9 mm at 77 GHz). The corresponding complex baseband signal is generated as
+\[
+s(t) = \exp\big(j \varphi(t)\big),
+\]
+and a four-channel receive-antenna response is simulated to represent the multi-channel architecture of practical 77 GHz radar hardware (e.g., the TI IWR1443-class radar).
+
+\section{Disturbance Condition Generation}
+To improve the diversity of the synthetic dataset, multiple disturbance conditions are simulated on the generated radar signal. These conditions represent practical challenges encountered in radar-based vital-sign monitoring systems.
+
+\subsection{Noise Simulation}
+Random complex Gaussian noise is added to the generated radar signal to simulate measurement noise and environmental interference, with the noise power computed from a randomized target signal-to-noise ratio (SNR).
+
+\subsection{Low Signal-to-Noise Ratio (Low SNR)}
+The amplitude of the useful physiological signal is reduced relative to the noise component to simulate weak radar reflections, using an SNR range of $-5$ dB to $15$ dB.
+
+\subsection{Body Sway Simulation}
+Low-frequency body movement components are introduced to represent slow posture variations and involuntary body sway.
+
+\subsection{Sudden Motion Disturbance}
+Transient motion artifacts are added to simulate unexpected body movement during monitoring.
+
+\subsection{Multipath and Clutter Effects}
+Additional delayed, attenuated reflected-signal components are introduced to imitate multipath propagation, and a static complex offset is added to represent static environmental clutter that may occur in indoor radar monitoring environments.
+
+\section{Hardware-Format Dataset Output}
+The final, disturbance-affected radar signal is packaged into a format compatible with real radar-capture hardware. The signal is organized into a complex ADC radar cube with dimensions [Rx channels $\times$ Chirps $\times$ Samples per chirp], matching the standard output structure of commercial FMCW radar boards. Each sample is then quantized to 16-bit resolution (I/Q components), matching the precision of a real analog-to-digital converter, and interleaved into a DCA1000-style binary file format. Packaging the dataset in this hardware-compatible format allows it to be used directly with the same downstream processing pipeline that would be applied to data captured from real radar hardware.
+
+\section{Categorized Synthetic Dataset Creation}
+The final stage of the methodology organizes the generated signals into multiple synthetic dataset categories. The proposed categories include:
+\begin{itemize}[leftmargin=*]
+\item Normal physiological signals
+\item Gaussian noise affected signals
+\item Low SNR signals
+\item Body sway affected signals
+\item Sudden motion affected signals
+\item Multipath affected signals
+\item Clutter affected signals
+\item Combined disturbance-condition signals
+\end{itemize}
+
+Each category is accompanied by a ground-truth metadata log (respiration rate, heart rate, disturbance parameters) to support future:
+\begin{itemize}[leftmargin=*]
+\item signal-processing evaluation,
+\item feature extraction,
+\item machine-learning model development,
+\item AI-based contactless vital-sign monitoring research.
+\end{itemize}
+
+\section{Proposed System Flow}
+The complete system flow of the proposed methodology is shown in Figure~\ref{fig:sysflow}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\linewidth]{fig3_2.png}
+\caption{Proposed System Flow}
+\label{fig:sysflow}
+\end{figure}
+
+\section{Conclusion}
+This chapter presented the methodology adopted for the proposed simulation-based radar dataset generation framework. The methodology includes physiological chest-wall motion modeling, synthetic waveform generation, 77 GHz FMCW radar-physics simulation, disturbance-condition simulation, categorized dataset creation, and hardware-format dataset packaging. The proposed framework provides a complete, working pipeline for high-frequency mmWave FMCW radar signal simulation and a structured foundation for future feature-extraction and AI-based contactless vital-sign monitoring research.
+
+\end{document}
